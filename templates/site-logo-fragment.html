@@ -3,8 +3,12 @@
 {% elif logo_override_image is defined and logo_override_image %}
     <img src="{{ logo_override_image|camo }}" alt="{{ SITE_NAME }}" height="40" style="border: none; padding-top: 4px">
 {% else %}
-    {% with logo_url=misc_config.site_logo|default(static('icons/logo.svg'), true) %}
-    	<img src="{{ logo_url }}" alt="{{ SITE_NAME }}" width="130" height="40"
-             onerror="this.src=&quot;{{ logo_url }}&quot;; this.onerror=null" style="border: none; padding-top: 4px">
+    {% with logo_url=misc_config.site_logo|default(static('icons/itzone-logo.png'), true) %}
+        <span style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:4px 6px 0 6px;">
+            <img src="{{ logo_url }}" alt="{{ SITE_NAME }}" width="34" height="34"
+                 onerror="this.src=&quot;{{ logo_url }}&quot;; this.onerror=null"
+                 style="border:none;border-radius:8px;display:block;">
+            <span style="font-weight:700;font-size:18px;letter-spacing:0.5px;color:#fff;text-transform:none;line-height:1;">{{ SITE_NAME }}</span>
+        </span>
     {% endwith %}
 {% endif %}
