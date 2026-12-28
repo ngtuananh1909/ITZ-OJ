@@ -19,19 +19,19 @@
     <link rel="apple-touch-icon" sizes="120x120" href="{{ static('icons/apple-touch-icon-120x120.png') }}">
     <link rel="apple-touch-icon" sizes="144x144" href="{{ static('icons/apple-touch-icon-144x144.png') }}">
     <link rel="apple-touch-icon" sizes="152x152" href="{{ static('icons/apple-touch-icon-152x152.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ static('icons/apple-touch-icon-180x180.png') }}">
-    <link rel="icon" type="image/png" href="{{ static('icons/favicon-32x32.png') }}" sizes="32x32">
-    <link rel="icon" type="image/png" href="{{ static('icons/android-chrome-192x192.png') }}" sizes="192x192">
-    <link rel="icon" type="image/png" href="{{ static('icons/favicon-96x96.png') }}" sizes="96x96">
-    <link rel="icon" type="image/png" href="{{ static('icons/favicon-16x16.png') }}" sizes="16x16">
-    <meta name="msapplication-TileColor" content="#231F20">
-    <meta name="msapplication-TileImage" content="{{ static('icons/mstile-144x144.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ static('icons/itzone-apple-touch-180x180.png') }}">
+    <link rel="icon" type="image/png" href="{{ static('icons/itzone-favicon-32x32.png') }}" sizes="32x32">
+    <link rel="icon" type="image/png" href="{{ static('icons/itzone-og.png') }}" sizes="192x192">
+    <link rel="icon" type="image/png" href="{{ static('icons/itzone-favicon-96x96.png') }}" sizes="96x96">
+    <link rel="icon" type="image/png" href="{{ static('icons/itzone-favicon-16x16.png') }}" sizes="16x16">
+    <meta name="msapplication-TileColor" content="#1565c0">
+    <meta name="msapplication-TileImage" content="{{ static('icons/itzone-og.png') }}">
     {# Chrome 39 for Android colour #}
-    <meta name="theme-color" content="#231F20">
+    <meta name="theme-color" content="#1565c0">
     {% if og_image %}
         <meta property="og:image" content="{{ request.build_absolute_uri(og_image) }}">
     {% else %}
-        {% with logo_url=misc_config.site_logo|default(static('icons/og_logo.png'), true) %}
+        {% with logo_url=misc_config.site_logo|default(static('icons/itzone-og.png'), true) %}
         <meta property="og:image" content="{{ logo_url }}">
         {% endwith %}
     {% endif %}
@@ -425,11 +425,16 @@
 
     {% block bodyend %}{% endblock %}
 
+    <img src="{{ static('icons/itzone-gif-left.gif') }}" alt="" aria-hidden="true"
+         style="position:fixed;left:12px;bottom:8px;width:72px;height:auto;border-radius:10px;opacity:0.94;pointer-events:none;z-index:40;filter:drop-shadow(0 2px 6px rgba(13,71,161,0.22));">
+    <img src="{{ static('icons/itzone-gif-right.gif') }}" alt="" aria-hidden="true"
+         style="position:fixed;right:12px;bottom:8px;width:72px;height:auto;border-radius:10px;opacity:0.94;pointer-events:none;z-index:40;filter:drop-shadow(0 2px 6px rgba(13,71,161,0.22));">
+
     <footer>
         <span id="footer-content">
             <br>
-            {{_('proudly powered by %(dmoj)s', dmoj=safe('<a style="color: #808080" href="https://dmoj.ca"><b>DMOJ</b></a>'))}} |
-            {{_('follow us on %(github)s and %(facebook)s', github=safe('<a style="color: #808080" href="https://github.com/VNOI-Admin/OJ"><b>Github</b></a>'), facebook=safe('<a style="color: #808080" href="https://www.facebook.com/vnoi.wiki"><b>Facebook</b></a>'))}}
+            {{_('powered by %(itz)s', itz=safe('<a style="color: #1565c0" href="https://github.com/ngtuananh1909/ITZ-OJ"><b>ITZ-OJ</b></a>'))}} |
+            {{_('CLB IT-Zone · %(github)s', github=safe('<a style="color: #808080" href="https://github.com/ngtuananh1909/ITZ-OJ"><b>GitHub</b></a>'))}}
             {% if misc_config.footer %}
                 {{ misc_config.footer|safe }} |
             {% endif %}
